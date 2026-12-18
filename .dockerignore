@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!src/
+!src/**
+!data/
+!data/**
+!config.toml
+**/__pycache__/
+**/*.pyc

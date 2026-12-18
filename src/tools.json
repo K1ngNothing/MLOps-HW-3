@@ -1,0 +1,254 @@
+{
+  "search_knowledge": {
+    "description": "Search current public NimbusDesk service policies. Does not contain personal preferences, saved memory or current account state.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "documents"
+      ],
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "document_id",
+              "version",
+              "chunk_id",
+              "text"
+            ],
+            "properties": {
+              "document_id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              },
+              "chunk_id": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "get_account": {
+    "description": "Check actual account plan and region, with related public service documentation to interpret the limits.",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "tenant_id",
+        "plan",
+        "region"
+      ],
+      "properties": {
+        "tenant_id": {
+          "type": "string"
+        },
+        "plan": {
+          "enum": [
+            "Starter",
+            "Team",
+            "Business"
+          ]
+        },
+        "region": {
+          "type": "string"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "document_id",
+              "version",
+              "chunk_id",
+              "text"
+            ],
+            "properties": {
+              "document_id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              },
+              "chunk_id": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "get_service_status": {
+    "description": "Check a service in the authenticated organization region.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service_id": {
+          "type": "string",
+          "enum": [
+            "upload",
+            "auth",
+            "search"
+          ]
+        }
+      },
+      "required": [
+        "service_id"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "service_id",
+        "region",
+        "status"
+      ],
+      "properties": {
+        "service_id": {
+          "enum": [
+            "upload",
+            "auth",
+            "search"
+          ]
+        },
+        "region": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "operational",
+            "degraded",
+            "outage"
+          ]
+        }
+      }
+    }
+  },
+  "get_ticket": {
+    "description": "Read a ticket belonging to the authenticated user.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "ticket_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9-]+$"
+        }
+      },
+      "required": [
+        "ticket_id"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "ticket_id",
+        "user_id",
+        "status"
+      ],
+      "properties": {
+        "ticket_id": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "create_ticket": {
+    "description": "Prepare a new immutable ticket proposal. Does NOT create a ticket yet. The user must confirm proposal_id using the separate confirm command.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "service_id": {
+          "type": "string",
+          "enum": [
+            "upload",
+            "auth",
+            "search"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "P1",
+            "P2",
+            "P3"
+          ]
+        }
+      },
+      "required": [
+        "service_id",
+        "subject",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "proposal_id",
+        "body",
+        "confirmation_required"
+      ],
+      "properties": {
+        "proposal_id": {
+          "type": "string"
+        },
+        "body": {
+          "type": "object"
+        },
+        "confirmation_required": {
+          "const": true
+        }
+      }
+    }
+  }
+}

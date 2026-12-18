@@ -1,0 +1,16 @@
+services:
+  agent:
+    environment:
+      OLLAMA_URL: http://mock:11434
+      TEST_MODE: '1'
+      REQUEST_TIMEOUT: '5'
+      MODEL_TIMEOUT: '15'
+    depends_on:
+      mock:
+        condition: service_started
+  domain:
+    environment:
+      TEST_MODE: '1'
+  mock:
+    build: .
+    command: [uvicorn, src.mock:app, --host, 0.0.0.0, --port, '11434']

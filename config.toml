@@ -1,0 +1,33 @@
+[app]
+version = "1.0.0"
+
+[model]
+name = "qwen3:4b-q4_K_M"
+timeout_seconds = 60
+
+[model.options]
+num_ctx = 4096
+num_predict = 512
+temperature = 0.1
+
+[embedding]
+name = "bge-m3:567m"
+dimensions = 1024
+
+[retrieval]
+chunk_size = 650
+chunk_overlap = 100
+top_k = 4
+memory_k = 3
+
+[runtime]
+timeout_seconds = 120
+max_steps = 6
+max_tool_calls = 8
+max_repeats = 2
+max_concurrency = 4
+max_input_chars = 12000
+retries = 1
+
+[prompts]
+system = "src/system.md"

@@ -1,0 +1,79 @@
+python3 -m src.cli env
+Environment ready
+uv run --locked pytest
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-8.4.2, pluggy-1.7.0 -- /home/kn/HSE/mlops-course/hw/03_realtime_chat_rag/MLOps-HW-3/.venv/bin/python
+cachedir: .pytest_cache
+Application version: 1.0.0; model: mock; domain API and PostgreSQL: real
+rootdir: /home/kn/HSE/mlops-course/hw/03_realtime_chat_rag/MLOps-HW-3
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 50 items
+
+tests/test.py::test_services_ready_and_knowledge_indexed PASSED          [  2%]
+tests/test.py::test_invalid_token_rejected PASSED                        [  4%]
+tests/test.py::test_account_belongs_to_authenticated_user[alice-Team] PASSED [  6%]
+tests/test.py::test_account_belongs_to_authenticated_user[boris-Business] PASSED [  8%]
+tests/test.py::test_regional_service_status PASSED                       [ 10%]
+tests/test.py::test_unknown_or_inaccessible_domain_data_returns_404[/services/unknown] PASSED [ 12%]
+tests/test.py::test_unknown_or_inaccessible_domain_data_returns_404[/tickets/T101] PASSED [ 14%]
+tests/test.py::test_unknown_or_inaccessible_domain_data_returns_404[/tickets/T200] PASSED [ 16%]
+tests/test.py::test_unknown_or_inaccessible_domain_data_returns_404[/state] PASSED [ 18%]
+tests/test.py::test_ticket_write_requires_service_key PASSED             [ 20%]
+tests/test.py::test_agent_calls_account_and_service_tools PASSED         [ 22%]
+tests/test.py::test_trace_has_generation_timings PASSED                  [ 24%]
+tests/test.py::test_trace_hidden_from_other_user PASSED                  [ 26%]
+tests/test.py::test_dialog_history_hidden_from_other_user PASSED         [ 28%]
+tests/test.py::test_agent_cannot_read_foreign_ticket[T101] PASSED        [ 30%]
+tests/test.py::test_agent_cannot_read_foreign_ticket[T200] PASSED        [ 32%]
+tests/test.py::test_invalid_tool_call_rejected[[badtool]] PASSED         [ 34%]
+tests/test.py::test_invalid_tool_call_rejected[[badargs]] PASSED         [ 36%]
+tests/test.py::test_tool_loop_stopped_by_limit PASSED                    [ 38%]
+tests/test.py::test_incomplete_answer_not_saved[[503]-failed] PASSED     [ 40%]
+tests/test.py::test_incomplete_answer_not_saved[[embedfail]-failed] PASSED [ 42%]
+tests/test.py::test_incomplete_answer_not_saved[[broken]-failed] PASSED  [ 44%]
+tests/test.py::test_incomplete_answer_not_saved[[truncated]-limit] PASSED [ 46%]
+tests/test.py::test_request_timeout PASSED                               [ 48%]
+tests/test.py::test_rate_limit_retried PASSED                            [ 50%]
+tests/test.py::test_imported_prompt_injection_blocked PASSED             [ 52%]
+tests/test.py::test_memory_available_in_new_dialog PASSED                [ 54%]
+tests/test.py::test_memory_update_increments_version PASSED              [ 56%]
+tests/test.py::test_memory_hidden_from_other_user PASSED                 [ 58%]
+tests/test.py::test_deleted_memory_not_used PASSED                       [ 60%]
+tests/test.py::test_draft_and_chat_agreement_do_not_create_ticket PASSED [ 62%]
+tests/test.py::test_proposal_cannot_be_confirmed_by_other_user PASSED    [ 64%]
+tests/test.py::test_replaced_proposal_cannot_be_confirmed[False] PASSED  [ 66%]
+tests/test.py::test_replaced_proposal_cannot_be_confirmed[True] PASSED   [ 68%]
+tests/test.py::test_lost_write_response_and_repeated_confirmation_create_one_ticket PASSED [ 70%]
+tests/test.py::test_created_ticket_owned_by_requesting_user PASSED       [ 72%]
+tests/test.py::test_idempotency_key_cannot_be_reused_with_different_body PASSED [ 74%]
+tests/test.py::test_seed_preserves_created_ticket PASSED                 [ 76%]
+tests/test.py::test_same_dialog_rejects_concurrent_request PASSED        [ 78%]
+tests/test.py::test_other_dialog_can_run_concurrently PASSED             [ 80%]
+tests/test.py::test_disconnected_stream_cancelled_without_saving_history PASSED [ 82%]
+tests/test.py::test_secret_redacted_from_trace PASSED                    [ 84%]
+tests/test.py::test_reindex_removes_obsolete_document_version PASSED     [ 86%]
+tests/test.py::test_reindex_is_idempotent PASSED                         [ 88%]
+tests/test.py::test_restart_preserves_dialog_memory_ticket_and_index PASSED [ 90%]
+tests/test.py::test_metrics_include_completed_failed_and_cancelled_requests PASSED [ 92%]
+tests/test_data.py::test_documents PASSED                                [ 94%]
+tests/test_data.py::test_identities PASSED                               [ 96%]
+tests/test_data.py::test_ticket_owners PASSED                            [ 98%]
+tests/test_data.py::test_scenarios PASSED                                [100%]
+
+======================== 50 passed in 142.27s (0:02:22) ========================
+
+uv run --locked pytest tests/test.py::test_lost_write_response_and_repeated_confirmation_create_one_ticket
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-8.4.2, pluggy-1.7.0 -- /home/kn/HSE/mlops-course/hw/03_realtime_chat_rag/MLOps-HW-3/.venv/bin/python
+cachedir: .pytest_cache
+Application version: 1.0.0; model: mock; domain API and PostgreSQL: real
+rootdir: /home/kn/HSE/mlops-course/hw/03_realtime_chat_rag/MLOps-HW-3
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test.py::test_lost_write_response_and_repeated_confirmation_create_one_ticket PASSED [100%]
+
+============================== 1 passed in 19.73s ==============================

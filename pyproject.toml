@@ -1,0 +1,24 @@
+[project]
+name = "nimbusdesk"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.115.12",
+    "httpx==0.28.1",
+    "jsonschema==4.25.1",
+    "psycopg[binary]==3.2.9",
+    "uvicorn==0.34.3",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest==8.4.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test.py", "test_*.py"]
+addopts = "-v"

@@ -1,0 +1,112 @@
+{
+  "state": "completed",
+  "trace": {
+    "kind": "confirm",
+    "text": "",
+    "input": "2b0bf7a0-1a72-42ed-aec2-c1b46c0b9173",
+    "config": {
+      "app": {
+        "version": "1.0.0"
+      },
+      "model": {
+        "name": "qwen3:4b-q4_K_M",
+        "options": {
+          "num_ctx": 4096,
+          "num_predict": 512,
+          "temperature": 0.1
+        },
+        "timeout_seconds": 15.0
+      },
+      "prompts": {
+        "system": "src/system.md"
+      },
+      "runtime": {
+        "retries": 1,
+        "max_steps": 6,
+        "max_repeats": 2,
+        "max_tool_calls": 8,
+        "max_concurrency": 4,
+        "max_input_chars": 12000,
+        "timeout_seconds": 5.0
+      },
+      "embedding": {
+        "name": "bge-m3:567m",
+        "dimensions": 1024
+      },
+      "retrieval": {
+        "top_k": 4,
+        "memory_k": 3,
+        "chunk_size": 650,
+        "chunk_overlap": 100
+      }
+    },
+    "events": [
+      {
+        "body": {
+          "subject": "Upload problem",
+          "priority": "P2",
+          "service_id": "upload",
+          "description": "Подготовь обращение: медленная загрузка"
+        },
+        "stage": "confirmation",
+        "seconds": 0.0191,
+        "proposal_id": "2b0bf7a0-1a72-42ed-aec2-c1b46c0b9173"
+      },
+      {
+        "error": "RemoteProtocolError",
+        "stage": "retry",
+        "status": null,
+        "attempt": 0,
+        "seconds": 0.0226
+      },
+      {
+        "url": "http://domain:8001/tickets",
+        "stage": "http",
+        "state": "failed",
+        "method": "POST",
+        "status": null,
+        "seconds": 0.0226
+      },
+      {
+        "url": "http://domain:8001/tickets",
+        "stage": "http",
+        "state": "completed",
+        "method": "POST",
+        "status": 200,
+        "seconds": 0.0173
+      },
+      {
+        "name": "create_ticket",
+        "stage": "tool",
+        "result": {
+          "status": "open",
+          "subject": "Upload problem",
+          "user_id": "alice",
+          "priority": "P2",
+          "tenant_id": "aurora",
+          "ticket_id": "T-a31178e78e3348c1ab5bda70ca07be8c",
+          "service_id": "upload",
+          "description": "Подготовь обращение: медленная загрузка"
+        },
+        "seconds": 0.2598,
+        "arguments": {
+          "subject": "Upload problem",
+          "priority": "P2",
+          "service_id": "upload",
+          "description": "Подготовь обращение: медленная загрузка"
+        }
+      }
+    ],
+    "metrics": {
+      "errors": 1,
+      "requests": 2,
+      "error_rate": 0.5
+    },
+    "user_id": "alice",
+    "version": "1.0.0",
+    "dialog_id": "draft",
+    "request_id": "61daa1b4-231d-4cb3-bf36-7125c9d88ee6",
+    "ttft_seconds": null,
+    "total_seconds": 0.2599
+  }
+}
